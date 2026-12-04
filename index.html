@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Page d'assistance officielle de RST CONNECT (Église Roc Séculaire Tabernacle). Coordonnées directes, compositeur de demande et questions fréquentes."
+    />
+    <title>Assistance — RST CONNECT</title>
+    <link rel="icon" type="image/png" href="./logo.png" />
+
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #ffffff;
+        --ink: #0f172a;
+        --ink-secondary: #334155;
+        --ink-muted: #475569;
+        --line: #e5e7eb;
+        --line-strong: #cbd5e1;
+        --surface-subtle: #f8fafc;
+
+        --brand-red: #d80b18;
+        --brand-blue: #0824b8;
+        --signal-red: #c8102e;
+        --cobalt: #0a2fb6;
+        --cobalt-hover: #061f82;
+        --cobalt-tint: rgba(10, 47, 182, 0.06);
+
+        --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+        --max-w: 1180px;
+        --gutter: clamp(18px, 4vw, 48px);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        background-color: var(--paper);
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        min-height: 100vh;
+        background-color: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 17px;
+        line-height: 1.65;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .bicolor-rule {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        height: 2px;
+        width: 100%;
+      }
+
+      .bicolor-rule::before {
+        content: "";
+        background-color: var(--brand-red);
+      }
+
+      .bicolor-rule::after {
+        content: "";
+        background-color: var(--brand-blue);
+      }
+
+      .container {
+        width: min(var(--max-w), calc(100% - (var(--gutter) * 2)));
+        margin-inline: auto;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--cobalt);
+        outline-offset: 3px;
+      }
+
+      .masthead {
+        border-bottom: 1px solid var(--line);
+        background-color: var(--paper);
+      }
+
+      .masthead-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-block: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-width: 0;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .brand-logo-frame {
+        display: block;
+        width: 76px;
+        height: 51px;
+        overflow: hidden;
+        flex-shrink: 0;
+        background-color: var(--paper);
+      }
+
+      .brand-logo {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+      }
+
+      .brand-text {
+        min-width: 0;
+      }
+
+      .brand-title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0;
+        color: var(--ink);
+        line-height: 1.2;
+      }
+
+      .brand-subtitle {
+        margin: 4px 0 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.35;
+      }
+
+      .masthead-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-shrink: 0;
+      }
+
+      .language-switcher {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--line-strong);
+        background: var(--paper);
+        flex-shrink: 0;
+      }
+
+      .language-switcher button {
+        min-width: 40px;
+        min-height: 32px;
+        border: 0;
+        background: transparent;
+        color: var(--ink-secondary);
+        font: 600 12px/1 var(--font-mono);
+        letter-spacing: 0;
+        cursor: pointer;
+      }
+
+      .language-switcher button[aria-pressed="true"] {
+        background: var(--cobalt);
+        color: #fff;
+      }
+
+      .meta-tag {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0;
+        color: var(--ink-muted);
+      }
+
+      .meta-link {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--cobalt);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        padding-bottom: 2px;
+      }
+
+      .meta-link:hover {
+        color: var(--cobalt-hover);
+        border-bottom-color: currentColor;
+      }
+
+      .hero {
+        padding-block: clamp(44px, 6.5vw, 84px) clamp(36px, 5vw, 60px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 24px;
+        align-items: end;
+      }
+
+      .hero-main {
+        grid-column: 1 / 10;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 16px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0;
+        color: var(--ink-secondary);
+      }
+
+      .eyebrow-dot {
+        width: 6px;
+        height: 6px;
+        background-color: var(--signal-red);
+        flex-shrink: 0;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 4.1vw, 50px);
+        font-weight: 600;
+        line-height: 1.08;
+        letter-spacing: 0;
+        color: var(--ink);
+        max-width: 28ch;
+      }
+
+      h1 .h1-question {
+        display: block;
+      }
+
+      h1 em {
+        display: block;
+        margin-top: 0.08em;
+        font-style: normal;
+        color: var(--cobalt);
+        font-weight: 600;
+      }
+
+      .hero-lead {
+        margin: 20px 0 0;
+        max-width: 56ch;
+        font-size: clamp(16px, 1.5vw, 18px);
+        line-height: 1.65;
+        color: var(--ink-secondary);
+      }
+
+      .hero-aside {
+        grid-column: 10 / 13;
+        justify-self: stretch;
+        text-align: left;
+        border-left: 1px solid var(--line);
+        padding-left: 20px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .hero-spec-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .hero-stat-label {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0;
+        color: var(--ink-muted);
+      }
+
+      .hero-stat-value {
+        display: block;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.35;
+      }
+
+      .desk {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        border-bottom: 1px solid var(--line);
+      }
+
+      .desk-col-left {
+        grid-column: 1 / 6;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 32px;
+        padding-block: clamp(36px, 5vw, 56px);
+        padding-right: clamp(24px, 4vw, 52px);
+        border-right: 1px solid var(--line);
+      }
+
+      .desk-meta {
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        display: grid;
+        gap: 14px;
+      }
+
+      .desk-meta-row {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .desk-meta-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0;
+        color: var(--ink-muted);
+      }
+
+      .desk-meta-value {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--ink-secondary);
+      }
+
+      .desk-col-right {
+        grid-column: 6 / 13;
+        padding-block: clamp(36px, 5vw, 56px);
+        padding-left: clamp(24px, 4vw, 52px);
+      }
+
+      .section-header {
+        display: flex;
+        align-items: baseline;
+        margin-bottom: 24px;
+      }
+
+      .section-title {
+        margin: 0;
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: 0;
+        color: var(--ink);
+      }
+
+      .contact-list {
+        border-top: 1px solid var(--line);
+      }
+
+      .contact-row {
+        padding-block: 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .contact-row-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+
+      .contact-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0;
+        color: var(--ink-muted);
+      }
+
+      .copy-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 8px;
+        border: 1px solid var(--line-strong);
+        background-color: var(--paper);
+        color: var(--ink-secondary);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .copy-btn:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+        background-color: var(--surface-subtle);
+      }
+
+      .copy-btn[data-copied="true"] {
+        border-color: var(--cobalt);
+        color: var(--cobalt);
+        background-color: var(--cobalt-tint);
+      }
+
+      .copy-btn svg {
+        width: 16px;
+        height: 16px;
+        stroke-width: 1.5;
+        flex-shrink: 0;
+      }
+
+      .copy-btn .icon-check {
+        display: none;
+      }
+
+      .copy-btn[data-copied="true"] .icon-copy {
+        display: none;
+      }
+
+      .copy-btn[data-copied="true"] .icon-check {
+        display: block;
+      }
+
+      .contact-value-link {
+        display: inline-block;
+        max-width: 100%;
+        color: var(--cobalt);
+        font-size: clamp(16px, 1.6vw, 18px);
+        font-weight: 600;
+        line-height: 1.45;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+        border-bottom: 1px solid transparent;
+      }
+
+      .contact-value-link:hover {
+        color: var(--cobalt-hover);
+        border-bottom-color: currentColor;
+      }
+
+      .address-block {
+        margin: 0;
+        font-style: normal;
+        font-size: 16px;
+        line-height: 1.65;
+        color: var(--ink);
+      }
+
+      .address-org {
+        font-weight: 600;
+      }
+
+      .map-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink-secondary);
+        text-decoration: none;
+      }
+
+      .map-link:hover {
+        color: var(--cobalt);
+      }
+
+      .map-link svg {
+        width: 16px;
+        height: 16px;
+        stroke-width: 1.5;
+      }
+
+      .guidance-intro {
+        margin: 0 0 16px;
+        font-size: 16px;
+        color: var(--ink-secondary);
+      }
+
+      .checklist {
+        margin: 0 0 32px;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 20px;
+      }
+
+      .checklist li {
+        position: relative;
+        padding-left: 20px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--ink);
+      }
+
+      .checklist li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.65em;
+        width: 8px;
+        height: 1.5px;
+        background-color: var(--signal-red);
+      }
+
+      .composer {
+        border-bottom: 1px solid var(--line);
+        background-color: var(--paper);
+      }
+
+      .composer-top-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        height: 2px;
+      }
+
+      .composer-top-bar::before {
+        content: "";
+        background-color: var(--brand-red);
+      }
+
+      .composer-top-bar::after {
+        content: "";
+        background-color: var(--brand-blue);
+      }
+
+      .composer-body {
+        padding-block: 20px 24px;
+      }
+
+      .composer-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .composer-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0;
+        color: var(--ink);
+      }
+
+      .field-group {
+        padding-block: 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .field-label-row {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .field-label {
+        display: block;
+        margin-bottom: 0;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0;
+        color: var(--ink-muted);
+      }
+
+      .topic-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .topic-chip {
+        appearance: none;
+        padding: 8px 12px;
+        border: 1px solid var(--line-strong);
+        background-color: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .topic-chip:hover {
+        border-color: var(--cobalt);
+        color: var(--cobalt);
+      }
+
+      .topic-chip[aria-checked="true"] {
+        border-color: var(--cobalt);
+        background-color: var(--cobalt);
+        color: #ffffff;
+        font-weight: 600;
+      }
+
+      .device-input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--line-strong);
+        background-color: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 16px;
+      }
+
+      .device-input::placeholder {
+        color: var(--ink-muted);
+      }
+
+      .device-input:focus:not(:focus-visible) {
+        outline: none;
+        border-color: var(--cobalt);
+      }
+
+      .composer-preview {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 12px;
+        padding-block: 14px;
+        border-bottom: 1px solid var(--line);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        color: var(--ink-secondary);
+      }
+
+      .composer-preview-label {
+        font-size: 11px;
+        letter-spacing: 0;
+        color: var(--ink-muted);
+      }
+
+      .composer-preview-value {
+        color: var(--ink);
+        overflow-wrap: anywhere;
+      }
+
+      .composer-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-top: 18px;
+      }
+
+      .mailto-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 20px;
+        background-color: var(--cobalt);
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .mailto-cta:hover {
+        background-color: var(--cobalt-hover);
+      }
+
+      .mailto-cta svg {
+        width: 16px;
+        height: 16px;
+        stroke-width: 1.5;
+      }
+
+      .composer-note {
+        font-size: 13px;
+        color: var(--ink-muted);
+      }
+
+      .faq-section {
+        padding-block: clamp(40px, 5.5vw, 68px);
+      }
+
+      .faq-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+
+      .faq-intro {
+        grid-column: 1 / 6;
+        padding-right: clamp(24px, 4vw, 52px);
+      }
+
+      .faq-desc {
+        margin: 12px 0 0;
+        font-size: 15px;
+        line-height: 1.65;
+        color: var(--ink-secondary);
+        max-width: 34ch;
+      }
+
+      .faq-list {
+        grid-column: 6 / 13;
+        padding-left: clamp(24px, 4vw, 52px);
+      }
+
+      .faq-list-inner {
+        border-top: 1px solid var(--line);
+      }
+
+      .faq-item {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .faq-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-block: 20px;
+        list-style: none;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .faq-summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-summary:hover {
+        color: var(--cobalt);
+      }
+
+      .faq-chevron {
+        width: 16px;
+        height: 16px;
+        stroke-width: 1.5;
+        flex-shrink: 0;
+        color: var(--ink-muted);
+      }
+
+      .faq-item[open] .faq-chevron {
+        transform: rotate(180deg);
+        color: var(--cobalt);
+      }
+
+      .faq-answer {
+        padding-bottom: 22px;
+        font-size: 16px;
+        line-height: 1.65;
+        color: var(--ink-secondary);
+        max-width: 64ch;
+      }
+
+      .faq-answer p {
+        margin: 0;
+      }
+
+      .faq-answer a {
+        color: var(--cobalt);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .faq-answer a:hover {
+        color: var(--cobalt-hover);
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--line);
+        padding-block: 24px 36px;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+        font-size: 14px;
+        color: var(--ink-muted);
+      }
+
+      .footer-brand {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .footer-link {
+        color: var(--cobalt);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .footer-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (max-width: 960px) {
+        .hero-main {
+          grid-column: 1 / -1;
+        }
+
+        .hero-aside {
+          grid-column: 1 / -1;
+          border-left: none;
+          border-top: 1px solid var(--line);
+          padding-left: 0;
+          padding-top: 18px;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 16px;
+        }
+
+        .desk-col-left {
+          grid-column: 1 / -1;
+          padding-right: 0;
+          border-right: none;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .desk-col-right {
+          grid-column: 1 / -1;
+          padding-left: 0;
+        }
+
+        .faq-intro {
+          grid-column: 1 / -1;
+          padding-right: 0;
+          margin-bottom: 24px;
+        }
+
+        .faq-list {
+          grid-column: 1 / -1;
+          padding-left: 0;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .masthead-inner {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 14px;
+          padding-block: 18px;
+        }
+
+        .masthead-meta {
+          width: 100%;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          padding-top: 12px;
+          border-top: 1px solid var(--line);
+        }
+
+        .brand-logo-frame {
+          width: 64px;
+          height: 43px;
+        }
+
+        .hero-aside {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .checklist {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+
+        .composer-body {
+          padding-block: 18px 20px;
+        }
+
+        .composer-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .mailto-cta {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bicolor-rule" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <div class="container masthead-inner">
+        <a class="brand" href="#top" id="top">
+          <span class="brand-logo-frame">
+            <img class="brand-logo" src="./logo.png" alt="Logo RST CONNECT" />
+          </span>
+          <div class="brand-text">
+            <p class="brand-title">RST CONNECT</p>
+            <p class="brand-subtitle">Église Roc Séculaire Tabernacle</p>
+          </div>
+        </a>
+
+        <div class="masthead-meta">
+          <span class="meta-tag" id="meta-tag">Support officiel · FR</span>
+          <a class="meta-link" id="privacy-link" href="./privacy.html">Confidentialité</a>
+          <div class="language-switcher" role="group" aria-label="Choisir la langue">
+            <button type="button" data-lang="fr" aria-pressed="true" lang="fr">FR</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="container hero-grid">
+          <div class="hero-main">
+            <p class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span id="eyebrow-text">Assistance</span>
+            </p>
+            <h1 id="page-title">
+              <span class="h1-question" id="h1-question">Une question, un souci technique&nbsp;?</span>
+              <em id="h1-emphasis">Nous sommes là pour vous aider.</em>
+            </h1>
+            <p class="hero-lead" id="hero-lead">
+              Retrouvez les coordonnées officielles de l’Église Roc Séculaire
+              Tabernacle et préparez votre message pour joindre l’équipe
+              technique de l’application mobile RST CONNECT.
+            </p>
+          </div>
+
+          <aside class="hero-aside" id="hero-aside" aria-label="Informations techniques">
+            <div class="hero-spec-item">
+              <span class="hero-stat-label" id="app-label">Application</span>
+              <span class="hero-stat-value">RST CONNECT</span>
+            </div>
+            <div class="hero-spec-item">
+              <span class="hero-stat-label" id="platforms-label">Plateformes</span>
+              <span class="hero-stat-value">iOS &amp; Android</span>
+            </div>
+            <div class="hero-spec-item">
+              <span class="hero-stat-label" id="location-label">Localisation</span>
+              <span class="hero-stat-value">Étréchy (91), France</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <div class="container desk">
+        <section class="desk-col-left" aria-labelledby="contact-title">
+          <div class="section-header">
+            <h2 class="section-title" id="contact-title">Coordonnées directes</h2>
+          </div>
+
+          <div class="contact-list">
+            <div class="contact-row">
+              <div class="contact-row-top">
+                <span class="contact-label" id="email-label">E-mail</span>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="roc.seculaire.france@gmail.com"
+                  aria-label="Copier l'adresse e-mail roc.seculaire.france@gmail.com"
+                >
+                  <svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="5" y="5" width="8.5" height="8.5" />
+                    <path d="M11 3.5V1.5H1.5V11h2" />
+                  </svg>
+                  <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M3 8.5 6.5 12 13 4.5" />
+                  </svg>
+                  <span class="copy-label">Copier</span>
+                </button>
+              </div>
+              <a class="contact-value-link" href="mailto:roc.seculaire.france@gmail.com">
+                roc.seculaire.france@gmail.com
+              </a>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-row-top">
+                <span class="contact-label" id="phone-label">Téléphone</span>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="+33 7 52 27 85 85"
+                  aria-label="Copier le numéro de téléphone +33 7 52 27 85 85"
+                >
+                  <svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="5" y="5" width="8.5" height="8.5" />
+                    <path d="M11 3.5V1.5H1.5V11h2" />
+                  </svg>
+                  <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M3 8.5 6.5 12 13 4.5" />
+                  </svg>
+                  <span class="copy-label">Copier</span>
+                </button>
+              </div>
+              <a class="contact-value-link" href="tel:+33752278585">
+                +33 7 52 27 85 85
+              </a>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-row-top">
+                <span class="contact-label" id="address-label">Adresse postale</span>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="ASSEMBLEE CHRETIENNE ROC SECULAIRE TABERNACLE, 5 rue de la Butte Saint Martin, 91580 Étréchy, France"
+                  aria-label="Copier l'adresse postale"
+                >
+                  <svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="5" y="5" width="8.5" height="8.5" />
+                    <path d="M11 3.5V1.5H1.5V11h2" />
+                  </svg>
+                  <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M3 8.5 6.5 12 13 4.5" />
+                  </svg>
+                  <span class="copy-label">Copier</span>
+                </button>
+              </div>
+              <address class="address-block">
+                <span class="address-org">ASSEMBLEE CHRETIENNE ROC SECULAIRE TABERNACLE</span><br />
+                5 rue de la Butte Saint Martin<br />
+                91580 Étréchy, France
+              </address>
+              <a
+                class="map-link"
+                href="https://maps.google.com/?q=5+rue+de+la+Butte+Saint+Martin+91580+Etrechy+France"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span id="map-link-text">Ouvrir dans Plans / Maps</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="desk-meta">
+            <div class="desk-meta-row">
+              <span class="desk-meta-label" id="response-label">Traitement des demandes</span>
+              <p class="desk-meta-value" id="response-value">
+                Réponse assurée par l’équipe technique de l’église sous 24 à 48&nbsp;h ouvrées.
+              </p>
+            </div>
+            <div class="desk-meta-row">
+              <span class="desk-meta-label" id="scope-label">Périmètre d’assistance</span>
+              <p class="desk-meta-value" id="scope-value">
+                Accès au compte, notifications, anomalies d’affichage et gestion des données personnelles.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="desk-col-right" aria-labelledby="guidance-title">
+          <div class="section-header">
+            <h2 class="section-title" id="guidance-title">Préparer votre demande</h2>
+          </div>
+
+          <p class="guidance-intro" id="guidance-intro">
+            Pour que notre équipe puisse traiter votre message rapidement, pensez à inclure&nbsp;:
+          </p>
+
+          <ul class="checklist">
+            <li id="guide-item-1">Votre adresse e-mail de compte RST CONNECT.</li>
+            <li id="guide-item-2">Votre appareil, la version iOS/Android et la version de l’app.</li>
+            <li id="guide-item-3">Les étapes précises pour reproduire le souci.</li>
+            <li id="guide-item-4">Une capture d’écran utile, sans données sensibles.</li>
+          </ul>
+
+          <div class="composer" id="composer" aria-label="Compositeur de demande par e-mail">
+            <div class="composer-top-bar" aria-hidden="true"></div>
+            <div class="composer-body">
+              <div class="composer-header">
+                <h3 class="composer-title" id="composer-title">Compositeur de demande</h3>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <span class="field-label" id="topic-label">Sujet de votre demande</span>
+                </div>
+                <div class="topic-chips" role="radiogroup" aria-labelledby="topic-label">
+                  <button type="button" class="topic-chip" role="radio" aria-checked="true" tabindex="0" data-topic-key="account">
+                    Compte &amp; Connexion
+                  </button>
+                  <button type="button" class="topic-chip" role="radio" aria-checked="false" tabindex="-1" data-topic-key="notifications">
+                    Notifications
+                  </button>
+                  <button type="button" class="topic-chip" role="radio" aria-checked="false" tabindex="-1" data-topic-key="bug">
+                    Bug / Affichage
+                  </button>
+                  <button type="button" class="topic-chip" role="radio" aria-checked="false" tabindex="-1" data-topic-key="deletion">
+                    Suppression de compte ou de données personnelles
+                  </button>
+                  <button type="button" class="topic-chip" role="radio" aria-checked="false" tabindex="-1" data-topic-key="other">
+                    Autre question
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" id="device-label" for="device-input">
+                    Appareil &amp; système (optionnel)
+                  </label>
+                </div>
+                <input
+                  id="device-input"
+                  class="device-input"
+                  type="text"
+                  placeholder="ex. iPhone 15 · iOS 18 / Android 15"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="composer-preview" aria-live="polite">
+                <span class="composer-preview-label" id="subject-label">Objet généré</span>
+                <span id="subject-preview" class="composer-preview-value">
+                  [RST CONNECT Support] Compte &amp; Connexion
+                </span>
+              </div>
+
+              <div class="composer-actions">
+                <a id="mailto-cta" class="mailto-cta" href="mailto:roc.seculaire.france@gmail.com">
+                  <span id="mailto-text">Rédiger l’e-mail pré&#8209;rempli</span>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5" />
+                  </svg>
+                </a>
+                <span class="composer-note" id="composer-note">Ouvre votre messagerie par défaut</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="container faq-section" aria-labelledby="faq-title">
+        <div class="faq-grid">
+          <div class="faq-intro">
+            <div class="section-header">
+              <h2 class="section-title" id="faq-title">Questions fréquentes</h2>
+            </div>
+            <p class="faq-desc" id="faq-desc">
+              Réponses rapides aux situations les plus courantes avant de contacter l’équipe.
+            </p>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-list-inner">
+              <details class="faq-item">
+                <summary class="faq-summary">
+                  <span id="faq-q1">Je ne reçois pas les notifications de l’église</span>
+                  <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="m4 6 4 4 4-4" />
+                  </svg>
+                </summary>
+                <div class="faq-answer">
+                  <p id="faq-a1">
+                    Vérifiez dans les réglages de votre téléphone (iOS ou Android) que les notifications
+                    sont autorisées pour <strong>RST CONNECT</strong> et que le mode «&nbsp;Ne pas déranger&nbsp;»
+                    est désactivé. Si le problème persiste, écrivez-nous en précisant votre modèle d’appareil.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary class="faq-summary">
+                  <span id="faq-q2">Comment signaler un bug efficacement&nbsp;?</span>
+                  <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="m4 6 4 4 4-4" />
+                  </svg>
+                </summary>
+                <div class="faq-answer">
+                  <p id="faq-a2">
+                    Sélectionnez «&nbsp;Bug / Affichage&nbsp;» dans le compositeur ci-dessus, indiquez votre
+                    appareil et décrivez les actions effectuées juste avant l’erreur. Une capture d’écran
+                    (sans mot de passe ni donnée personnelle) accélère le diagnostic.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary class="faq-summary">
+                  <span id="faq-q3">Comment modifier ou supprimer mes données personnelles&nbsp;?</span>
+                  <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="m4 6 4 4 4-4" />
+                  </svg>
+                </summary>
+                <div class="faq-answer">
+                  <p id="faq-a3">
+                    Vous pouvez exercer vos droits d’accès, de rectification ou de suppression en nous
+                    écrivant à <strong>roc.seculaire.france@gmail.com</strong>. Tous les détails figurent
+                    dans notre <a href="./privacy.html">politique de confidentialité</a>.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary class="faq-summary">
+                  <span id="faq-q4">Sur quels appareils fonctionne RST CONNECT&nbsp;?</span>
+                  <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="m4 6 4 4 4-4" />
+                  </svg>
+                </summary>
+                <div class="faq-answer">
+                  <p id="faq-a4">
+                    L’application RST CONNECT est conçue pour les smartphones iOS (iPhone) et Android
+                    à jour. Installez la dernière version disponible depuis l’App Store ou
+                    Google Play pour bénéficier des correctifs récents.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-brand">RST CONNECT — Église Roc Séculaire Tabernacle</span>
+        <div class="footer-links">
+          <span id="footer-address">91580 Étréchy, France</span>
+          <a class="footer-link" id="footer-privacy" href="./privacy.html">Politique de confidentialité</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="live-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+      (function () {
+        const SUPPORT_EMAIL = "roc.seculaire.france@gmail.com";
+        const liveStatus = document.getElementById("live-status");
+        const params = new URLSearchParams(location.search);
+        let language = params.get("lang") === "en" ? "en" : "fr";
+        let selectedTopicKey = "account";
+
+        const topics = {
+          account: { fr: "Compte & Connexion", en: "Account & Login" },
+          notifications: { fr: "Notifications", en: "Notifications" },
+          bug: { fr: "Bug / Affichage", en: "Bug / Display" },
+          deletion: { fr: "Suppression de compte ou de données personnelles", en: "Account or personal data deletion" },
+          other: { fr: "Autre question", en: "Another question" }
+        };
+
+        const x = {
+          fr: {
+            title:"Assistance — RST CONNECT", desc:"Page d'assistance officielle de RST CONNECT (Église Roc Séculaire Tabernacle). Coordonnées directes, compositeur de demande et questions fréquentes.",
+            meta:"Support officiel · FR", privacy:"Confidentialité", langLabel:"Choisir la langue", logo:"Logo RST CONNECT",
+            eyebrow:"Assistance", q:"Une question, un souci technique ?", em:"Nous sommes là pour vous aider.",
+            lead:"Retrouvez les coordonnées officielles de l’Église Roc Séculaire Tabernacle et préparez votre message pour joindre l’équipe technique de l’application mobile RST CONNECT.",
+            aside:"Informations techniques", app:"Application", platforms:"Plateformes", location:"Localisation",
+            contact:"Coordonnées directes", email:"E-mail", phone:"Téléphone", address:"Adresse postale", copy:"Copier", copied:"Copié",
+            map:"Ouvrir dans Plans / Maps", responseL:"Traitement des demandes", response:"Réponse assurée par l’équipe technique de l’église sous 24 à 48 h ouvrées.",
+            scopeL:"Périmètre d’assistance", scope:"Accès au compte, notifications, anomalies d’affichage et gestion des données personnelles.",
+            guidance:"Préparer votre demande", guidanceIntro:"Pour que notre équipe puisse traiter votre message rapidement, pensez à inclure :",
+            g1:"Votre adresse e-mail de compte RST CONNECT.", g2:"Votre appareil, la version iOS/Android et la version de l’app.", g3:"Les étapes précises pour reproduire le souci.", g4:"Une capture d’écran utile, sans données sensibles.",
+            composer:"Compositeur de demande par e-mail", composerTitle:"Compositeur de demande", topic:"Sujet de votre demande", device:"Appareil & système (optionnel)", placeholder:"ex. iPhone 15 · iOS 18 / Android 15", subject:"Objet généré", mailto:"Rédiger l’e-mail pré-rempli", note:"Ouvre votre messagerie par défaut",
+            faq:"Questions fréquentes", faqDesc:"Réponses rapides aux situations les plus courantes avant de contacter l’équipe.",
+            fq1:"Je ne reçois pas les notifications de l’église", fa1:"Vérifiez dans les réglages de votre téléphone (iOS ou Android) que les notifications sont autorisées pour <strong>RST CONNECT</strong> et que le mode « Ne pas déranger » est désactivé. Si le problème persiste, écrivez-nous en précisant votre modèle d’appareil.",
+            fq2:"Comment signaler un bug efficacement ?", fa2:"Sélectionnez « Bug / Affichage » dans le compositeur ci-dessus, indiquez votre appareil et décrivez les actions effectuées juste avant l’erreur. Une capture d’écran (sans mot de passe ni donnée personnelle) accélère le diagnostic.",
+            fq3:"Comment modifier ou supprimer mes données personnelles ?", fa3:"Vous pouvez exercer vos droits d’accès, de rectification ou de suppression en nous écrivant à <strong>roc.seculaire.france@gmail.com</strong>. Tous les détails figurent dans notre <a href='./privacy.html'>politique de confidentialité</a>.",
+            fq4:"Sur quels appareils fonctionne RST CONNECT ?", fa4:"L’application RST CONNECT est conçue pour les smartphones iOS (iPhone) et Android à jour. Installez la dernière version disponible depuis l’App Store ou Google Play pour bénéficier des correctifs récents.",
+            footer:"Politique de confidentialité", copiedStatus:"Copié dans le presse-papiers.", copyError:"Impossible de copier automatiquement.", unspecified:"[À préciser]",
+            copyEmail:"Copier l'adresse e-mail roc.seculaire.france@gmail.com", copyPhone:"Copier le numéro de téléphone +33 7 52 27 85 85", copyAddress:"Copier l'adresse postale"
+          },
+          en: {
+            title:"Support — RST CONNECT", desc:"Official support page for RST CONNECT (Église Roc Séculaire Tabernacle). Direct contact details, request composer, and frequently asked questions.",
+            meta:"Official Support · EN", privacy:"Privacy", langLabel:"Choose language", logo:"RST CONNECT logo",
+            eyebrow:"Support", q:"Have a question or a technical issue?", em:"We’re here to help.",
+            lead:"Find the official contact details for Église Roc Séculaire Tabernacle and prepare your message to reach our technical team regarding the RST CONNECT mobile app.",
+            aside:"Technical information", app:"Application", platforms:"Platforms", location:"Location",
+            contact:"Direct contact", email:"Email", phone:"Phone", address:"Postal address", copy:"Copy", copied:"Copied",
+            map:"Open in Maps", responseL:"Request handling", response:"The church technical team provides a response within 24 to 48 business hours.",
+            scopeL:"Support scope", scope:"Account access, notifications, display issues, and personal data management.",
+            guidance:"Prepare your request", guidanceIntro:"To help our team process your message quickly, please include:",
+            g1:"The email address for your RST CONNECT account.", g2:"Your device, iOS/Android version, and app version.", g3:"The exact steps needed to reproduce the issue.", g4:"A useful screenshot, with no sensitive data.",
+            composer:"Email request composer", composerTitle:"Request composer", topic:"Subject of your request", device:"Device & system (optional)", placeholder:"e.g. iPhone 15 · iOS 18 / Android 15", subject:"Generated subject", mailto:"Write the pre-filled email", note:"Opens your default email app",
+            faq:"Frequently asked questions", faqDesc:"Quick answers to common situations before contacting the team.",
+            fq1:"I’m not receiving the church notifications", fa1:"Check in your phone settings (iOS or Android) that notifications are allowed for <strong>RST CONNECT</strong> and that Do Not Disturb is off. If the issue continues, email us and specify your device model.",
+            fq2:"How can I report a bug effectively?", fa2:"Select “Bug / Display” in the composer above, state your device, and describe the actions performed just before the error. A screenshot (without passwords or personal data) will help diagnose the issue.",
+            fq3:"How can I change or delete my personal data?", fa3:"You can request access, correction, or deletion by emailing <strong>roc.seculaire.france@gmail.com</strong>. Full details are available in our <a href='./privacy.html'>privacy policy</a>.",
+            fq4:"Which devices support RST CONNECT?", fa4:"The RST CONNECT app is designed for up-to-date iOS (iPhone) and Android smartphones. Install the latest version from the App Store or Google Play to receive recent fixes.",
+            footer:"Privacy Policy", copiedStatus:"Copied to the clipboard.", copyError:"Could not copy automatically.", unspecified:"[To be specified]",
+            copyEmail:"Copy email address roc.seculaire.france@gmail.com", copyPhone:"Copy phone number +33 7 52 27 85 85", copyAddress:"Copy postal address"
+          }
+        };
+
+        const chips = Array.from(document.querySelectorAll(".topic-chip"));
+        const deviceInput = document.getElementById("device-input");
+        const mailtoCta = document.getElementById("mailto-cta");
+        const subjectPreview = document.getElementById("subject-preview");
+
+        function text(id, value) { const el = document.getElementById(id); if (el) el.textContent = value; }
+        function html(id, value) { const el = document.getElementById(id); if (el) el.innerHTML = value; }
+
+        function setUrlLanguage() {
+          const url = new URL(location.href);
+          if (language === "en") url.searchParams.set("lang", "en"); else url.searchParams.delete("lang");
+          history.replaceState(null, "", url.pathname + url.search + url.hash);
+        }
+
+        function updateLocalLinks() {
+          document.querySelectorAll('a[href*="privacy.html"]').forEach((a) => {
+            a.href = language === "en" ? "./privacy.html?lang=en" : "./privacy.html";
+          });
+        }
+
+        function updateMailtoHref() {
+          const topic = topics[selectedTopicKey][language];
+          const device = deviceInput && deviceInput.value.trim() ? deviceInput.value.trim() : x[language].unspecified;
+          const subject = `[RST CONNECT Support] ${topic}`;
+          subjectPreview.textContent = subject;
+          const body = language === "en" ? ["Hello RST CONNECT team,","",`Subject: ${topic}`,"Account email: [Your email address]",`Device & system: ${device}`,"App version: [e.g. 1.0.0]","","Description of your request / steps to reproduce:","- ","","Kind regards,"].join("\n") : ["Bonjour l'équipe RST CONNECT,","",`Sujet : ${topic}`,"E-mail du compte : [Votre adresse e-mail]",`Appareil & système : ${device}`,"Version de l'application : [Ex. 1.0.0]","","Description de votre demande / étapes pour reproduire :","- ","","Cordialement,"].join("\n");
+          mailtoCta.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        function selectChip(targetChip, moveFocus) {
+          chips.forEach((chip) => { const selected = chip === targetChip; chip.setAttribute("aria-checked", selected ? "true" : "false"); chip.setAttribute("tabindex", selected ? "0" : "-1"); });
+          selectedTopicKey = targetChip.dataset.topicKey || "account";
+          updateMailtoHref(); if (moveFocus) targetChip.focus();
+        }
+
+        function applyLanguage(nextLanguage) {
+          language = nextLanguage === "en" ? "en" : "fr";
+          document.documentElement.lang = language; setUrlLanguage();
+          document.querySelectorAll(".language-switcher button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === language ? "true" : "false"));
+          document.querySelector(".language-switcher").setAttribute("aria-label", x[language].langLabel);
+          document.title = x[language].title; document.querySelector('meta[name="description"]').setAttribute("content", x[language].desc);
+          const v = x[language];
+          text("meta-tag",v.meta); text("privacy-link",v.privacy); document.querySelector(".brand-logo").setAttribute("alt",v.logo);
+          text("eyebrow-text",v.eyebrow); text("h1-question",v.q); text("h1-emphasis",v.em); text("hero-lead",v.lead); document.getElementById("hero-aside").setAttribute("aria-label",v.aside);
+          text("app-label",v.app); text("platforms-label",v.platforms); text("location-label",v.location); text("contact-title",v.contact);
+          text("email-label",v.email); text("phone-label",v.phone); text("address-label",v.address); text("map-link-text",v.map);
+          text("response-label",v.responseL); text("response-value",v.response); text("scope-label",v.scopeL); text("scope-value",v.scope);
+          text("guidance-title",v.guidance); text("guidance-intro",v.guidanceIntro); text("guide-item-1",v.g1); text("guide-item-2",v.g2); text("guide-item-3",v.g3); text("guide-item-4",v.g4);
+          document.getElementById("composer").setAttribute("aria-label",v.composer); text("composer-title",v.composerTitle); text("topic-label",v.topic); text("device-label",v.device); deviceInput.placeholder=v.placeholder;
+          text("subject-label",v.subject); text("mailto-text",v.mailto); text("composer-note",v.note); text("faq-title",v.faq); text("faq-desc",v.faqDesc);
+          text("faq-q1",v.fq1); html("faq-a1",v.fa1); text("faq-q2",v.fq2); html("faq-a2",v.fa2); text("faq-q3",v.fq3); html("faq-a3",v.fa3); text("faq-q4",v.fq4); html("faq-a4",v.fa4);
+          text("footer-privacy",v.footer); document.querySelectorAll(".copy-label").forEach((el)=>el.textContent=v.copy);
+          document.querySelector('[data-copy="roc.seculaire.france@gmail.com"]').setAttribute("aria-label",v.copyEmail);
+          document.querySelector('[data-copy="+33 7 52 27 85 85"]').setAttribute("aria-label",v.copyPhone);
+          document.querySelector('[data-copy^="ASSEMBLEE"]').setAttribute("aria-label",v.copyAddress);
+          chips.forEach((chip)=>chip.textContent=topics[chip.dataset.topicKey][language]);
+          updateLocalLinks(); updateMailtoHref();
+        }
+
+        function copyWithExecCommand(textValue) {
+          const fallback=document.createElement("textarea"); fallback.value=textValue; fallback.setAttribute("readonly",""); fallback.style.position="fixed"; fallback.style.top="-9999px"; fallback.style.left="-9999px";
+          document.body.appendChild(fallback); fallback.select(); fallback.setSelectionRange(0,textValue.length); const ok=document.execCommand("copy"); document.body.removeChild(fallback); if(!ok) throw new Error("copy failed");
+        }
+
+        document.querySelectorAll(".copy-btn[data-copy]").forEach((btn)=>{
+          const label=btn.querySelector(".copy-label"); let resetTimer=null;
+          btn.addEventListener("click",async()=>{
+            try { let copied=false; const value=btn.dataset.copy;
+              if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(value);copied=true;}catch(_){}}
+              if(!copied) copyWithExecCommand(value);
+              btn.setAttribute("data-copied","true"); if(label)label.textContent=x[language].copied; liveStatus.textContent=x[language].copiedStatus;
+              clearTimeout(resetTimer); resetTimer=setTimeout(()=>{btn.removeAttribute("data-copied");if(label)label.textContent=x[language].copy;},2000);
+            } catch(_) { liveStatus.textContent=x[language].copyError; }
+          });
+        });
+
+        chips.forEach((chip,index)=>{ chip.addEventListener("click",()=>selectChip(chip,false)); chip.addEventListener("keydown",(event)=>{ let next=null;
+          if(event.key=== "ArrowRight"||event.key=== "ArrowDown")next=(index+1)%chips.length; else if(event.key=== "ArrowLeft"||event.key=== "ArrowUp")next=(index-1+chips.length)%chips.length; else if(event.key=== "Home")next=0; else if(event.key=== "End")next=chips.length-1;
+          if(next!==null){event.preventDefault();selectChip(chips[next],true);}
+        }); });
+        if(deviceInput)deviceInput.addEventListener("input",updateMailtoHref);
+        document.querySelectorAll(".language-switcher button").forEach((b)=>b.addEventListener("click",()=>applyLanguage(b.dataset.lang)));
+        applyLanguage(language);
+      })();
+    </script>
+  </body>
+</html>

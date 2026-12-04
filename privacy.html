@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Politique de confidentialité de RST CONNECT." />
+    <title>Politique de confidentialité — RST CONNECT</title>
+    <link rel="icon" type="image/png" href="./logo.png" />
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #ffffff;
+        --ink: #0f172a;
+        --ink-secondary: #334155;
+        --ink-muted: #475569;
+        --line: #e5e7eb;
+        --line-strong: #cbd5e1;
+        --surface-subtle: #f8fafc;
+
+        --brand-red: #d80b18;
+        --brand-blue: #0824b8;
+        --signal-red: #c8102e;
+        --cobalt: #0a2fb6;
+        --cobalt-hover: #061f82;
+
+        --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+        --max-w: 1180px;
+        --gutter: clamp(18px, 4vw, 48px);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        background-color: var(--paper);
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        min-height: 100vh;
+        background-color: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 17px;
+        line-height: 1.7;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .bicolor-rule {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        height: 2px;
+        width: 100%;
+      }
+
+      .bicolor-rule::before {
+        content: "";
+        background-color: var(--brand-red);
+      }
+
+      .bicolor-rule::after {
+        content: "";
+        background-color: var(--brand-blue);
+      }
+
+      .container {
+        width: min(var(--max-w), calc(100% - (var(--gutter) * 2)));
+        margin-inline: auto;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--cobalt);
+        outline-offset: 3px;
+      }
+
+      .masthead {
+        border-bottom: 1px solid var(--line);
+        background-color: var(--paper);
+      }
+
+      .masthead-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-block: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-width: 0;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .brand-logo-frame {
+        display: block;
+        width: 76px;
+        height: 51px;
+        overflow: hidden;
+        flex-shrink: 0;
+        background-color: var(--paper);
+      }
+
+      .brand-logo {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+      }
+
+      .brand-text {
+        min-width: 0;
+      }
+
+      .brand-title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0;
+        color: var(--ink);
+        line-height: 1.2;
+      }
+
+      .brand-subtitle {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: var(--ink-secondary);
+        line-height: 1.35;
+      }
+
+      .masthead-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-shrink: 0;
+      }
+
+      .meta-link {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--cobalt);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        padding-bottom: 2px;
+      }
+
+      .meta-link:hover {
+        color: var(--cobalt-hover);
+        border-bottom-color: currentColor;
+      }
+
+      .language-switcher {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--line-strong);
+        background: var(--paper);
+        flex-shrink: 0;
+      }
+
+      .language-switcher button {
+        min-width: 40px;
+        min-height: 32px;
+        border: 0;
+        background: transparent;
+        color: var(--ink-secondary);
+        font: 600 12px/1 var(--font-mono);
+        letter-spacing: 0;
+        cursor: pointer;
+      }
+
+      .language-switcher button[aria-pressed="true"] {
+        background: var(--cobalt);
+        color: #fff;
+      }
+
+      .doc-header {
+        padding-block: clamp(40px, 6vw, 72px) clamp(32px, 4.5vw, 48px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 16px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0;
+        color: var(--ink-secondary);
+      }
+
+      .eyebrow-dot {
+        width: 6px;
+        height: 6px;
+        background-color: var(--signal-red);
+        flex-shrink: 0;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 4vw, 46px);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: 0;
+        color: var(--ink);
+        max-width: 24ch;
+      }
+
+      .legal-desk {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+
+      .legal-sidebar {
+        grid-column: 1 / 5;
+        padding-block: clamp(32px, 4.5vw, 48px);
+        padding-right: clamp(24px, 4vw, 48px);
+        border-right: 1px solid var(--line);
+      }
+
+      .legal-sidebar-sticky {
+        position: sticky;
+        top: 32px;
+        display: grid;
+        gap: 24px;
+      }
+
+      .meta-block {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .meta-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0;
+        color: var(--ink-muted);
+      }
+
+      .date {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .notice {
+        margin: 0;
+        padding-left: 16px;
+        border-left: 2px solid var(--signal-red);
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--ink-secondary);
+      }
+
+      .legal-content {
+        grid-column: 5 / 13;
+        padding-block: clamp(32px, 4.5vw, 48px);
+        padding-left: clamp(24px, 4vw, 56px);
+      }
+
+      .legal-article {
+        padding-bottom: 32px;
+        margin-bottom: 32px;
+        border-bottom: 1px solid var(--line);
+        max-width: 65ch;
+      }
+
+      .legal-article:last-child {
+        border-bottom: 0;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      h2 {
+        margin: 0 0 16px;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.3;
+        letter-spacing: 0;
+        color: var(--ink);
+      }
+
+      p {
+        margin: 0 0 16px;
+        color: var(--ink-secondary);
+      }
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+      }
+
+      li {
+        position: relative;
+        padding-left: 20px;
+        color: var(--ink-secondary);
+      }
+
+      li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.68em;
+        width: 8px;
+        height: 1.5px;
+        background-color: var(--signal-red);
+      }
+
+      a {
+        color: var(--cobalt);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      a:hover {
+        color: var(--cobalt-hover);
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--line);
+        padding-block: 24px 36px;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+        font-size: 14px;
+        color: var(--ink-muted);
+      }
+
+      .footer-brand {
+        color: var(--ink-secondary);
+        font-weight: 500;
+      }
+
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .footer-link {
+        color: var(--cobalt);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .footer-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      @media (max-width: 960px) {
+        .legal-sidebar {
+          grid-column: 1 / -1;
+          padding-right: 0;
+          border-right: none;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .legal-sidebar-sticky {
+          position: static;
+        }
+
+        .legal-content {
+          grid-column: 1 / -1;
+          padding-left: 0;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .masthead-inner {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 14px;
+          padding-block: 18px;
+        }
+
+        .masthead-meta {
+          width: 100%;
+          justify-content: space-between;
+          padding-top: 12px;
+          border-top: 1px solid var(--line);
+        }
+
+        .brand-logo-frame {
+          width: 64px;
+          height: 43px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bicolor-rule" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <div class="container masthead-inner">
+        <a class="brand" href="./" id="brand-link">
+          <span class="brand-logo-frame">
+            <img class="brand-logo" src="./logo.png" alt="Logo RST CONNECT" />
+          </span>
+          <div class="brand-text">
+            <p class="brand-title">RST CONNECT</p>
+            <p class="brand-subtitle">Église Roc Séculaire Tabernacle</p>
+          </div>
+        </a>
+
+        <div class="masthead-meta">
+          <a class="meta-link" id="back-link" href="./">Retour au support</a>
+          <div class="language-switcher" role="group" aria-label="Choisir la langue">
+            <button type="button" data-lang="fr" aria-pressed="true" lang="fr">FR</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="doc-header">
+        <div class="container">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span id="eyebrow-text">Mentions &amp; RGPD</span>
+          </p>
+          <h1>Politique de confidentialité</h1>
+        </div>
+      </section>
+
+      <div class="container legal-desk">
+        <aside class="legal-sidebar">
+          <div class="legal-sidebar-sticky">
+            <div class="meta-block">
+              <span class="meta-label" id="updated-label">Dernière révision</span>
+              <p class="date">Mis à jour le 29 novembre 2026.</p>
+            </div>
+            <p class="notice">
+              Cette page publique est destinée à fournir les liens exigés par les stores
+              et ne remplace pas l’examen juridique des documents internes complets.
+            </p>
+          </div>
+        </aside>
+
+        <div class="legal-content" id="legal-content">
+          <article class="legal-article">
+            <h2>1. Responsable du traitement</h2>
+            <p data-p="responsible">
+              ASSEMBLEE CHRETIENNE ROC SECULAIRE TABERNACLE<br />
+              5 rue de la Butte Saint Martin, 91580 Étréchy, France<br />
+              E-mail : <a href="mailto:roc.seculaire.france@gmail.com">roc.seculaire.france@gmail.com</a>
+            </p>
+          </article>
+
+          <article class="legal-article">
+            <h2>2. Données utilisées</h2>
+            <p data-p="0">
+              RST CONNECT peut traiter les données nécessaires à un compte membre :
+              nom, prénom, nom complet, courriel, identifiant de compte, état de
+              vérification, statut, rôles, informations de profil, coordonnées,
+              information familiale ou religieuse renseignée volontairement, ainsi que
+              les données liées aux événements, missions, demandes, rendez-vous,
+              accompagnements pastoraux, contributions et rapports de l’École du dimanche.
+            </p>
+            <p data-p="1">
+              Le mot de passe est géré par Firebase Authentication. Les champs métier
+              du profil ne doivent pas servir au stockage d’un mot de passe en clair.
+            </p>
+          </article>
+
+          <article class="legal-article">
+            <h2>3. Finalités</h2>
+            <ul data-list="purposes">
+              <li>Créer et gérer les comptes et habilitations.</li>
+              <li>Organiser les activités, missions, événements et communications internes.</li>
+              <li>Permettre le suivi administratif, pastoral et financier autorisé.</li>
+              <li>Envoyer les notifications demandées par les membres et les responsables.</li>
+              <li>Sécuriser l’application et répondre aux demandes de droits.</li>
+            </ul>
+          </article>
+
+          <article class="legal-article">
+            <h2>4. Fondements</h2>
+            <p data-p="2">
+              Les traitements sont fondés selon leur finalité sur l’exécution du service
+              demandé, l’intérêt légitime de l’organisme à gérer ses activités ou une
+              obligation applicable. Les données religieuses ou de santé peuvent relever
+              de garanties spécifiques au titre du RGPD. Aucun consentement global n’est
+              déduit de l’acceptation des CGU.
+            </p>
+          </article>
+
+          <article class="legal-article">
+            <h2>5. Destinataires</h2>
+            <p data-p="3">
+              Les données sont accessibles aux responsables autorisés selon les fonctions
+              et les règles d’habilitation : pasteur, diacre, secrétariat, trésorerie,
+              enseignants, responsables d’activités et autres profils habilités. Les
+              données peuvent être traitées par Firebase pour l’authentification, la base
+              de données, le stockage de fichiers et l’envoi technique des notifications.
+            </p>
+          </article>
+
+          <article class="legal-article">
+            <h2>6. Services externes</h2>
+            <p data-p="4">
+              L’application peut ouvrir WhatsApp, YouTube, des ressources bibliques ou
+              d’autres liens externes. Ces services appliquent leurs propres conditions
+              et politiques de confidentialité.
+            </p>
+          </article>
+
+          <article class="legal-article">
+            <h2>7. Conservation</h2>
+            <ul data-list="retention">
+              <li>Comptes en attente ou refusés : 3 mois à compter de la demande ou du refus.</li>
+              <li>Profil, annuaire et rôles : pendant la relation utile, puis suppression après suppression du compte ou départ dans les délais applicables.</li>
+              <li>Demandes, rendez-vous et notes pastorales : 6 mois après clôture.</li>
+              <li>Événements, missions, notifications et préférences : 12 mois après l’événement ou la clôture, sauf préférences jusqu’à fermeture du compte.</li>
+              <li>Rapports Ecodim : 12 mois après la fin de l’année pédagogique.</li>
+              <li>Documents financiers ou fiscaux : durées déterminées par les obligations comptables ou fiscales applicables.</li>
+              <li>Journaux de sécurité : 6 mois.</li>
+              <li>Photos, exports et sauvegardes tournantes : 30 jours selon les finalités techniques.</li>
+            </ul>
+          </article>
+
+          <article class="legal-article">
+            <h2>8. Vos droits</h2>
+            <p data-p="5">
+              Selon le traitement concerné, vous pouvez demander l’accès, la
+              rectification, l’effacement, la limitation, l’opposition ou la portabilité
+              de vos données. Vous pouvez retirer un consentement pour l’avenir sans
+              remettre en cause les traitements antérieurs licites.
+            </p>
+            <p data-p="6">
+              Pour exercer vos droits, contactez
+              <a href="mailto:roc.seculaire.france@gmail.com">roc.seculaire.france@gmail.com</a>
+              ou écrivez à l’adresse postale indiquée ci-dessus. Une vérification
+              d’identité proportionnée peut être demandée. Une réponse est normalement
+              apportée sous un mois.
+            </p>
+          </article>
+
+          <article class="legal-article">
+            <h2>9. Suppression du compte</h2>
+            <p data-p="7">
+              Une demande de fermeture peut être adressée par e-mail ou par courrier.
+              Certaines données peuvent devoir être conservées pour une obligation
+              légale, comptable, fiscale ou pour la défense des droits. Dans ce cas,
+              leur accès est limité aux personnes habilitées.
+            </p>
+          </article>
+
+          <article class="legal-article">
+            <h2>10. Mineurs</h2>
+            <p data-p="8">
+              Les comptes personnels sont ouverts à partir de 12 ans, sous autorisation
+              parentale ou de représentant légal pour les mineurs de 12 à 17 ans.
+              L’appellation « confidentiel » ne garantit pas un secret absolu ni un
+              chiffrement de bout en bout.
+            </p>
+          </article>
+
+          <article class="legal-article">
+            <h2>11. Autorisations de l’appareil</h2>
+            <p data-p="9">
+              L’accès aux photos et l’affichage des notifications dépendent des
+              autorisations accordées dans les réglages de l’appareil. Vous pouvez les
+              modifier à tout moment.
+            </p>
+          </article>
+
+          <article class="legal-article">
+            <h2>12. Réclamation</h2>
+            <p data-p="10">
+              Vous pouvez saisir la CNIL :
+              <a href="https://www.cnil.fr/fr/plaintes">https://www.cnil.fr/fr/plaintes</a>
+              ou l’autorité compétente de votre pays.
+            </p>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-brand">RST CONNECT — Église Roc Séculaire Tabernacle</span>
+        <div class="footer-links">
+          <span>91580 Étréchy, France</span>
+          <a class="footer-link" id="footer-support" href="./">Assistance &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const params = new URLSearchParams(location.search);
+        let language = params.get("lang") === "en" ? "en" : "fr";
+        const title = document.querySelector("h1");
+        const headings = Array.from(document.querySelectorAll("h2"));
+
+        const fr = {
+          title:"Politique de confidentialité", eyebrow:"Mentions & RGPD", updatedLabel:"Dernière révision",
+          back:"Retour au support", footerSupport:"Assistance & Support", langLabel:"Choisir la langue", logo:"Logo RST CONNECT",
+          h:["1. Responsable du traitement","2. Données utilisées","3. Finalités","4. Fondements","5. Destinataires","6. Services externes","7. Conservation","8. Vos droits","9. Suppression du compte","10. Mineurs","11. Autorisations de l’appareil","12. Réclamation"],
+          data:[
+            "RST CONNECT peut traiter les données nécessaires à un compte membre : nom, prénom, nom complet, courriel, identifiant de compte, état de vérification, statut, rôles, informations de profil, coordonnées, information familiale ou religieuse renseignée volontairement, ainsi que les données liées aux événements, missions, demandes, rendez-vous, accompagnements pastoraux, contributions et rapports de l’École du dimanche.",
+            "Le mot de passe est géré par Firebase Authentication. Les champs métier du profil ne doivent pas servir au stockage d’un mot de passe en clair.",
+            "Les traitements sont fondés selon leur finalité sur l’exécution du service demandé, l’intérêt légitime de l’organisme à gérer ses activités ou une obligation applicable. Les données religieuses ou de santé peuvent relever de garanties spécifiques au titre du RGPD. Aucun consentement global n’est déduit de l’acceptation des CGU.",
+            "Les données sont accessibles aux responsables autorisés selon les fonctions et les règles d’habilitation : pasteur, diacre, secrétariat, trésorerie, enseignants, responsables d’activités et autres profils habilités. Les données peuvent être traitées par Firebase pour l’authentification, la base de données, le stockage de fichiers et l’envoi technique des notifications.",
+            "L’application peut ouvrir WhatsApp, YouTube, des ressources bibliques ou d’autres liens externes. Ces services appliquent leurs propres conditions et politiques de confidentialité.",
+            "Selon le traitement concerné, vous pouvez demander l’accès, la rectification, l’effacement, la limitation, l’opposition ou la portabilité de vos données. Vous pouvez retirer un consentement pour l’avenir sans remettre en cause les traitements antérieurs licites.",
+            `Pour exercer vos droits, contactez <a href="mailto:roc.seculaire.france@gmail.com">roc.seculaire.france@gmail.com</a> ou écrivez à l’adresse postale indiquée ci-dessus. Une vérification d’identité proportionnée peut être demandée. Une réponse est normalement apportée sous un mois.`,
+            "Une demande de fermeture peut être adressée par e-mail ou par courrier. Certaines données peuvent devoir être conservées pour une obligation légale, comptable, fiscale ou pour la défense des droits. Dans ce cas, leur accès est limité aux personnes habilitées.",
+            "Les comptes personnels sont ouverts à partir de 12 ans, sous autorisation parentale ou de représentant légal pour les mineurs de 12 à 17 ans. L’appellation « confidentiel » ne garantit pas un secret absolu ni un chiffrement de bout en bout.",
+            "L’accès aux photos et l’affichage des notifications dépendent des autorisations accordées dans les réglages de l’appareil. Vous pouvez les modifier à tout moment.",
+            `Vous pouvez saisir la CNIL : <a href="https://www.cnil.fr/fr/plaintes">https://www.cnil.fr/fr/plaintes</a> ou l’autorité compétente de votre pays.`,
+            "Cette page publique est destinée à fournir les liens exigés par les stores et ne remplace pas l’examen juridique des documents internes complets."
+          ],
+          responsible:`ASSEMBLEE CHRETIENNE ROC SECULAIRE TABERNACLE<br />5 rue de la Butte Saint Martin, 91580 Étréchy, France<br />E-mail : <a href="mailto:roc.seculaire.france@gmail.com">roc.seculaire.france@gmail.com</a>`,
+          purposes:["Créer et gérer les comptes et habilitations.","Organiser les activités, missions, événements et communications internes.","Permettre le suivi administratif, pastoral et financier autorisé.","Envoyer les notifications demandées par les membres et les responsables.","Sécuriser l’application et répondre aux demandes de droits."],
+          retention:["Comptes en attente ou refusés : 3 mois à compter de la demande ou du refus.","Profil, annuaire et rôles : pendant la relation utile, puis suppression après suppression du compte ou départ dans les délais applicables.","Demandes, rendez-vous et notes pastorales : 6 mois après clôture.","Événements, missions, notifications et préférences : 12 mois après l’événement ou la clôture, sauf préférences jusqu’à fermeture du compte.","Rapports Ecodim : 12 mois après la fin de l’année pédagogique.","Documents financiers ou fiscaux : durées déterminées par les obligations comptables ou fiscales applicables.","Journaux de sécurité : 6 mois.","Photos, exports et sauvegardes tournantes : 30 jours selon les finalités techniques."],
+          date:"Mis à jour le 29 novembre 2026."
+        };
+
+        const en = {
+          title:"Privacy Policy", eyebrow:"Legal & GDPR", updatedLabel:"Last revision",
+          back:"Back to support", footerSupport:"Help & Support", langLabel:"Choose language", logo:"RST CONNECT logo",
+          h:["1. Data controller","2. Data used","3. Purposes","4. Legal bases","5. Recipients","6. External services","7. Retention","8. Your rights","9. Account deletion","10. Minors","11. Device permissions","12. Complaints"],
+          data:[
+            "RST CONNECT may process the data needed for a member account: first name, surname, full name, email address, account identifier, verification status, status, roles, profile information, contact details, and voluntary family or religious information, as well as data relating to events, missions, requests, appointments, pastoral support, contributions, and Sunday School reports.",
+            "Passwords are managed by Firebase Authentication. Business profile fields must not be used to store a password in plain text.",
+            "Processing is based, according to its purpose, on performance of the requested service, the organization’s legitimate interest in managing its activities, or an applicable obligation. Religious or health data may be subject to specific safeguards under the GDPR. No general consent is inferred from acceptance of the Terms of Use.",
+            "Data is accessible to authorized managers according to their functions and access rules: pastor, deacon, secretariat, treasurer, teachers, activity managers, and other authorized profiles. Data may be processed by Firebase for authentication, the database, file storage, and technical notification delivery.",
+            "The app may open WhatsApp, YouTube, Bible resources, or other external links. Those services apply their own terms and privacy policies.",
+            "Depending on the processing, you may request access, rectification, erasure, restriction, objection, or data portability. You may withdraw consent for the future without affecting the lawfulness of processing carried out beforehand.",
+            `To exercise your rights, contact <a href="mailto:roc.seculaire.france@gmail.com">roc.seculaire.france@gmail.com</a> or write to the postal address shown above. A proportionate identity check may be requested. A response is normally provided within one month.`,
+            "A closure request may be sent by email or post. Certain data may need to be retained to comply with a legal, accounting, tax, or rights-defense obligation. In that case, access is limited to authorized persons.",
+            "Personal accounts are available from age 12, with the authorization of a parent or legal representative for minors aged 12 to 17. The term “confidential” does not guarantee absolute secrecy or end-to-end encryption.",
+            "Access to photos and the display of notifications depend on permissions granted in the device settings. You can change them at any time.",
+            `You may lodge a complaint with the CNIL: <a href="https://www.cnil.fr/fr/plaintes">https://www.cnil.fr/fr/plaintes</a> or the competent authority in your country.`,
+            "This public page is intended to provide the links required by app stores and does not replace a legal review of the complete internal documents."
+          ],
+          responsible:`ASSEMBLEE CHRETIENNE ROC SECULAIRE TABERNACLE<br />5 rue de la Butte Saint Martin, 91580 Étréchy, France<br />Email: <a href="mailto:roc.seculaire.france@gmail.com">roc.seculaire.france@gmail.com</a>`,
+          purposes:["Create and manage accounts and permissions.","Organize activities, missions, events, and internal communications.","Enable authorized administrative, pastoral, and financial follow-up.","Send notifications requested by members and managers.","Secure the app and respond to requests concerning rights."],
+          retention:["Pending or refused accounts: 3 months from the request or refusal.","Profile, directory, and roles: for the useful period of the relationship, then deletion after account deletion or departure within applicable deadlines.","Requests, appointments, and pastoral notes: 6 months after closure.","Events, missions, notifications, and preferences: 12 months after the event or closure, except preferences until account closure.","Ecodim reports: 12 months after the end of the academic year.","Financial or tax documents: durations determined by applicable accounting or tax obligations.","Security logs: 6 months.","Photos, exports, and rotating backups: 30 days according to technical purposes."],
+          date:"Updated November 29, 2026."
+        };
+
+        function setUrlLanguage() {
+          const url = new URL(location.href);
+          if (language === "en") url.searchParams.set("lang", "en"); else url.searchParams.delete("lang");
+          history.replaceState(null, "", url.pathname + url.search + url.hash);
+        }
+
+        function applyLanguage(next) {
+          language = next === "en" ? "en" : "fr";
+          const v = language === "en" ? en : fr;
+          document.documentElement.lang = language;
+          setUrlLanguage();
+          document.title = v.title + " — RST CONNECT";
+          document.querySelector('meta[name="description"]').setAttribute("content", language === "en" ? "Privacy Policy for RST CONNECT." : "Politique de confidentialité de RST CONNECT.");
+          document.querySelector(".language-switcher").setAttribute("aria-label", v.langLabel);
+          document.querySelectorAll(".language-switcher button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === language ? "true" : "false"));
+          document.querySelector(".brand-logo").setAttribute("alt", v.logo);
+
+          const supportHref = language === "en" ? "./?lang=en" : "./";
+          document.getElementById("brand-link").href = supportHref;
+          document.getElementById("back-link").href = supportHref;
+          document.getElementById("footer-support").href = supportHref;
+
+          document.getElementById("back-link").textContent = v.back;
+          document.getElementById("footer-support").textContent = v.footerSupport;
+          document.getElementById("eyebrow-text").textContent = v.eyebrow;
+          document.getElementById("updated-label").textContent = v.updatedLabel;
+
+          title.textContent = v.title;
+          headings.forEach((h, i) => h.textContent = v.h[i]);
+
+          document.querySelector('[data-p="responsible"]').innerHTML = v.responsible;
+          for (let i = 0; i <= 10; i++) {
+            const el = document.querySelector(`[data-p="${i}"]`);
+            if (el) el.innerHTML = v.data[i];
+          }
+
+          document.querySelector(".date").textContent = v.date;
+          document.querySelector(".notice").innerHTML = v.data[11];
+
+          document.querySelector('[data-list="purposes"]').querySelectorAll("li").forEach((li, i) => li.textContent = v.purposes[i]);
+          document.querySelector('[data-list="retention"]').querySelectorAll("li").forEach((li, i) => li.textContent = v.retention[i]);
+        }
+
+        document.querySelectorAll(".language-switcher button").forEach((b) => b.addEventListener("click", () => applyLanguage(b.dataset.lang)));
+        applyLanguage(language);
+      })();
+    </script>
+  </body>
+</html>
